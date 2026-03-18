@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Donation Page | Test Charity</title>
+
+  <!-- Standard meta -->
+  <meta name="description" content="Your donation helps us provide essential support to those who need it most. Every dollar makes a real difference.">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://pseudojalil-coder.github.io/social-share/">
+  <meta property="og:title"       content="New Donation Page | Test Charity">
+  <meta property="og:description" content="Your donation helps us provide essential support to those who need it most. Every dollar makes a real difference.">
+  <meta property="og:image"       content="https://i.imgur.com/J8ZmOXk.jpeg" />
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name"   content="Test Charity">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="New Donation Page | Test Charity">
+  <meta name="twitter:description" content="Your donation helps us provide essential support to those who need it most. Every dollar makes a real difference.">
+  <meta name="twitter:image" content="https://i.imgur.com/J8ZmOXk.jpeg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:      #1a6b4a;
+      --brand-dark: #144f37;
+      --brand-light:#e8f5ee;
+      --text:       #1a1a2e;
+      --muted:      #6b7280;
+      --border:     #e5e7eb;
+      --bg:         #f9fafb;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 36px; height: 36px;
+      background: var(--brand);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-icon svg { fill: #fff; }
+    .nav-logo-text { font-weight: 700; font-size: 1.05rem; color: var(--text); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--brand); }
+    .nav-cta {
+      background: var(--brand); color: #fff;
+      padding: 8px 20px; border-radius: 8px;
+      text-decoration: none; font-size: 0.9rem; font-weight: 600;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand) 100%);
+      color: #fff;
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      max-width: 700px;
+      margin: 0 auto 1rem;
+      line-height: 1.2;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      max-width: 560px;
+      margin: 0 auto 2rem;
+      opacity: 0.88;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .hero-stat strong { display: block; font-size: 1.8rem; font-weight: 700; }
+    .hero-stat span   { font-size: 0.85rem; opacity: 0.8; }
+
+    /* ── MAIN LAYOUT ── */
+    .page-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* ── LEFT COLUMN ── */
+    .info h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 1rem; }
+    .info p  { color: var(--muted); margin-bottom: 1.25rem; font-size: 0.97rem; }
+
+    .impact-list { list-style: none; margin: 1.5rem 0 2rem; }
+    .impact-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    .impact-icon {
+      width: 28px; height: 28px; min-width: 28px;
+      background: var(--brand-light);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 2px;
+    }
+    .impact-icon svg { fill: var(--brand); }
+
+    .testimonial {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--brand);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 2rem;
+    }
+    .testimonial p  { color: var(--text); font-style: italic; font-size: 0.95rem; margin-bottom: 0.75rem; }
+    .testimonial cite { font-size: 0.85rem; color: var(--muted); font-style: normal; font-weight: 600; }
+
+    /* ── DONATION FORM COLUMN ── */
+    .form-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+      overflow: hidden;
+      position: sticky;
+      top: 80px;
+    }
+    .form-card-header {
+      background: var(--brand);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      text-align: center;
+    }
+    .form-card-header h3 { font-size: 1.1rem; font-weight: 700; }
+    .form-card-header p  { font-size: 0.85rem; opacity: 0.85; margin-top: 2px; }
+    .form-card-body { padding: 0; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+    }
+    footer strong { color: #fff; }
+    footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .page-content { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 1rem; }
+      .form-card { position: static; }
+      .nav-links, .nav-cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">
+          <path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/>
+        </svg>
+      </div>
+      <span class="nav-logo-text">Test Charity</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Our Work</a></li>
+      <li><a href="#">Impact</a></li>
+      <li><a href="#">News</a></li>
+    </ul>
+    <a href="#donate" class="nav-cta">Donate Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">Make a Difference Today</div>
+    <h1>Help Us Change Lives, One Donation at a Time</h1>
+    <p>Your generosity fuels our mission to support the most vulnerable in our community. Every contribution — big or small — creates lasting change.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>12,400+</strong><span>People helped</span></div>
+      <div class="hero-stat"><strong>$2.1M</strong><span>Raised this year</span></div>
+      <div class="hero-stat"><strong>98%</strong><span>Funds to programs</span></div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <div class="page-content" id="donate">
+
+    <!-- LEFT: Info -->
+    <div class="info">
+      <h2>Why Your Support Matters</h2>
+      <p>We're a registered charity dedicated to providing food, shelter, education and healthcare to families in need. With your help, we've been able to reach more people than ever — but the need keeps growing.</p>
+      <p>Every dollar you donate goes directly to programs that change lives. We keep our overheads low so your generosity makes the biggest possible impact.</p>
+
+      <ul class="impact-list">
+        <li>
+          <div class="impact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"><path d="M9 21.035l-9-8.638 2.791-2.87 6.156 5.874 12.21-12.436 2.843 2.814z"/></svg>
+          </div>
+          <span><strong>$25</strong> provides a week of meals for a family of four</span>
+        </li>
+        <li>
+          <div class="impact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"><path d="M9 21.035l-9-8.638 2.791-2.87 6.156 5.874 12.21-12.436 2.843 2.814z"/></svg>
+          </div>
+          <span><strong>$50</strong> funds school supplies for a child for a full term</span>
+        </li>
+        <li>
+          <div class="impact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"><path d="M9 21.035l-9-8.638 2.791-2.87 6.156 5.874 12.21-12.436 2.843 2.814z"/></svg>
+          </div>
+          <span><strong>$100</strong> covers a medical consultation and essential medications</span>
+        </li>
+        <li>
+          <div class="impact-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"><path d="M9 21.035l-9-8.638 2.791-2.87 6.156 5.874 12.21-12.436 2.843 2.814z"/></svg>
+          </div>
+          <span><strong>$250</strong> provides emergency accommodation for a week</span>
+        </li>
+      </ul>
+
+      <div class="testimonial">
+        <p>"Thanks to Test Charity, my children have food on the table and are back in school. I didn't think anyone cared — but they showed up when we had nothing."</p>
+        <cite>— Maria S., recipient family, Sydney</cite>
+      </div>
+    </div>
+
+    <!-- RIGHT: Donation Form -->
+    <div class="form-card">
+      <div class="form-card-header">
+        <h3>Make a Donation</h3>
+        <p>Secure &amp; tax-deductible</p>
+      </div>
+      <div class="form-card-body" id="form-card-body">
+        <!-- Iframe or paste form injected by JS -->
+      </div>
+    </div>
+
+    <script>
+      (function() {
+        var container = document.getElementById('form-card-body');
+
+        // Inject embed code: re-creates script tags so they actually execute
+        function injectEmbedCode(html) {
+          container.innerHTML = html;
+          container.querySelectorAll('script').forEach(function(oldScript) {
+            var newScript = document.createElement('script');
+            if (oldScript.src) {
+              newScript.src = oldScript.src;
+            } else {
+              newScript.textContent = oldScript.textContent;
+            }
+            oldScript.parentNode.replaceChild(newScript, oldScript);
+          });
+        }
+
+        var saved = sessionStorage.getItem('sh_embed_code');
+        if (saved) {
+          injectEmbedCode(saved);
+          // Clear button so you can swap to a different fundraising type
+          var clearBtn = document.createElement('button');
+          clearBtn.textContent = '← Paste different embed code';
+          clearBtn.style.cssText = 'margin:0.75rem 1rem; background:none; border:none; color:#1a6b4a; font-size:0.8rem; cursor:pointer; text-decoration:underline;';
+          clearBtn.addEventListener('click', function() {
+            sessionStorage.removeItem('sh_embed_code');
+            location.reload();
+          });
+          container.insertAdjacentElement('afterend', clearBtn);
+          return;
+        }
+
+        // Paste form
+        container.innerHTML =
+          '<div style="padding:1.5rem;">' +
+            '<p style="color:#6b7280; margin-bottom:0.75rem; font-size:0.9rem;">Paste the embed code from SupporterHub (any fundraising type).</p>' +
+            '<textarea id="embed-input" rows="6" placeholder="&lt;iframe src=&quot;https://...&quot;&gt;&lt;/iframe&gt;&#10;&lt;script&gt;...&lt;/script&gt;" ' +
+              'style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:8px; font-size:0.8rem; font-family:monospace; resize:vertical; margin-bottom:0.75rem;"></textarea>' +
+            '<div style="margin-bottom:0.75rem;">' +
+              '<label style="display:block; color:#6b7280; font-size:0.8rem; margin-bottom:4px;">Tunnel URL <span style="color:#9ca3af;">(optional - replaces localhost:3001 in embed code)</span></label>' +
+              '<input id="tunnel-url" type="text" placeholder="https://term-ion-continually-easy.trycloudflare.com" ' +
+                'style="width:100%; padding:8px 12px; border:1px solid #d1d5db; border-radius:8px; font-size:0.8rem; font-family:monospace;" />' +
+            '</div>' +
+            '<button id="embed-btn" style="width:100%; background:#1a6b4a; color:#fff; border:none; padding:10px; border-radius:8px; font-size:0.9rem; font-weight:600; cursor:pointer;">Load</button>' +
+          '</div>';
+
+        document.getElementById('embed-btn').addEventListener('click', function() {
+          var code = document.getElementById('embed-input').value.trim();
+          if (!code) return;
+          var tunnelUrl = document.getElementById('tunnel-url').value.trim().replace(/\/+$/, '');
+          if (tunnelUrl) {
+            code = code.replace(/https?:\/\/localhost:3001/g, tunnelUrl);
+          }
+          sessionStorage.setItem('sh_embed_code', code);
+          injectEmbedCode(code);
+        });
+      })();
+    </script>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p><strong>Test Charity</strong> &nbsp;·&nbsp; ABN 00 000 000 000 &nbsp;·&nbsp; Registered charity &nbsp;·&nbsp; <a href="#">Privacy Policy</a> &nbsp;·&nbsp; <a href="#">Contact Us</a></p>
+    <p style="margin-top:0.5rem;">© 2025 Test Charity. All rights reserved. Donations are tax-deductible where applicable.</p>
+  </footer>
+
+</body>
+</html>
